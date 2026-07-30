@@ -3,10 +3,18 @@ import { ensureAdminClient, supabaseAdmin } from "@/lib/supabase-admin";
 import { isDemoModeActiveServer } from "@/lib/demo-config-server";
 import { isGuestUser } from "@/lib/demo-mode";
 
+/** 本地开发旁路:WOLFCHA_LOCAL_MODE=1 时跳过 Supabase auth 与 credits(勿在生产设置) */
+export function isLocalMode(): boolean {
+  return process.env.WOLFCHA_LOCAL_MODE === "1";
+}
+
 export async function authenticateRequest(request: Request): Promise<
   | { user: { id: string } }
   | { error: NextResponse }
 > {
+  if (isLocalMode()) {
+    return { user: { id: "local-dev" } };
+  }
   try {
     ensureAdminClient();
   } catch (error) {
@@ -65,6 +73,7 @@ export async function requireCredits(userId: string): Promise<boolean> {
 const AUTHORIZED_SESSION_WINDOW_MS = 4 * 60 * 60 * 1000;
 
 export async function hasAuthorizedActiveGameSession(userId: string, sessionId?: string | null): Promise<boolean> {
+  if (isLocalMode()) return true;
   if (await isDemoModeActiveServer()) return true;
   if (!sessionId) return false;
 

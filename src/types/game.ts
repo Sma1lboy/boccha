@@ -306,7 +306,9 @@ export const DEFAULT_MODEL_CONFIG = {
 } as const;
 
 // Models for summary & character generation
-export const GENERATOR_MODEL = DEFAULT_MODEL_CONFIG.generator;
+// NEXT_PUBLIC_GENERATOR_MODEL 允许本地开发把角色生成指到别的模型(如 tokendance→本地网关)
+export const GENERATOR_MODEL =
+  process.env.NEXT_PUBLIC_GENERATOR_MODEL || DEFAULT_MODEL_CONFIG.generator;
 export const SUMMARY_MODEL = DEFAULT_MODEL_CONFIG.summary;
 export const REVIEW_MODEL = DEFAULT_MODEL_CONFIG.review;
 export const ZENMUX_VALIDATION_MODEL = DEFAULT_MODEL_CONFIG.validation.zenmux;

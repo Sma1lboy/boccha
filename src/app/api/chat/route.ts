@@ -13,7 +13,8 @@ const DASHSCOPE_API_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v
 const DASHSCOPE_CHAT_COMPLETIONS_URL = `${DASHSCOPE_API_BASE_URL}/chat/completions`;
 
 // API 调用超时时间（毫秒）
-const API_TIMEOUT_MS = 60000;
+// 本地网关(claude CLI)冷启动+排队很慢,CHAT_TIMEOUT_MS 允许 env 放宽
+const API_TIMEOUT_MS = Number(process.env.CHAT_TIMEOUT_MS) || 60000;
 const MAX_BATCH_REQUESTS = 12;
 
 type Provider = "zenmux" | "dashscope" | "tokendance";

@@ -394,8 +394,7 @@
         "tag": "Challenge"
       }
     }
-  }
-  ,
+  },
   "gameSetup": {
     "title": "Game setup",
     "description": "Adjust difficulty and player count before starting",
@@ -410,11 +409,31 @@
       "hardDesc": "Deep confrontation, more complex reasoning"
     },
     "playerCount": {
-      "8": { "title": "8 players", "description": "3 wolves, 3 gods, 2 villagers", "roles": "Gods: Seer, Witch, Hunter" },
-      "9": { "title": "9 players", "description": "3 wolves, 3 gods, 3 villagers", "roles": "Gods: Seer, Witch, Hunter" },
-      "10": { "title": "10 players", "description": "2 wolves + WWK, 4 gods, 3 villagers", "roles": "Gods: Seer, Witch, Hunter, Guard" },
-      "11": { "title": "11 players", "description": "3 wolves + WWK, 5 gods, 2 villagers", "roles": "Gods: Seer, Witch, Hunter, Guard, Idiot" },
-      "12": { "title": "12 players", "description": "3 wolves + WWK, 5 gods, 3 villagers", "roles": "Gods: Seer, Witch, Hunter, Guard, Idiot" }
+      "8": {
+        "title": "8 players",
+        "description": "3 wolves, 3 gods, 2 villagers",
+        "roles": "Gods: Seer, Witch, Hunter"
+      },
+      "9": {
+        "title": "9 players",
+        "description": "3 wolves, 3 gods, 3 villagers",
+        "roles": "Gods: Seer, Witch, Hunter"
+      },
+      "10": {
+        "title": "10 players",
+        "description": "2 wolves + WWK, 4 gods, 3 villagers",
+        "roles": "Gods: Seer, Witch, Hunter, Guard"
+      },
+      "11": {
+        "title": "11 players",
+        "description": "3 wolves + WWK, 5 gods, 2 villagers",
+        "roles": "Gods: Seer, Witch, Hunter, Guard, Idiot"
+      },
+      "12": {
+        "title": "12 players",
+        "description": "3 wolves + WWK, 5 gods, 3 villagers",
+        "roles": "Gods: Seer, Witch, Hunter, Guard, Idiot"
+      }
     },
     "genshinMode": {
       "title": "Model original mode",
@@ -440,8 +459,7 @@
         "idiot": "Survives a vote-out by revealing role, but loses voting rights"
       }
     }
-  }
-  ,
+  },
   "authModal": {
     "title": "Sign in or sign up",
     "description": "Sign in to access credits and share rewards.",
@@ -519,8 +537,7 @@
         "description": "Please check your inbox"
       }
     }
-  }
-  ,
+  },
   "resetPassword": {
     "title": "Reset password",
     "description": "Enter your new password. It must be at least 6 characters.",
@@ -552,8 +569,7 @@
         "description": "An unknown error occurred"
       }
     }
-  }
-  ,
+  },
   "accountModal": {
     "title": "Change password",
     "description": "Update your account password. It must be at least 6 characters.",
@@ -582,8 +598,7 @@
         "description": "An unknown error occurred"
       }
     }
-  }
-  ,
+  },
   "userProfile": {
     "title": "Account",
     "description": "View account details and actions",
@@ -610,8 +625,7 @@
         "description": "Clipboard is unavailable or permission denied"
       }
     }
-  }
-  ,
+  },
   "sharePanel": {
     "title": "Share link",
     "description": "Share this link with friends.",
@@ -625,8 +639,7 @@
       "copySuccess": "Share link copied",
       "copyFail": "Copy failed. Please copy manually."
     }
-  }
-  ,
+  },
   "bottomAction": {
     "cancel": "Cancel",
     "confirmVote": "Confirm vote: Seat {seat}",
@@ -649,15 +662,13 @@
       "whiteWolfKingBoom": "Self-destruct & take #{seat}",
       "whiteWolfKingBoomBtn": "Self-destruct"
     }
-  }
-  ,
+  },
   "mentions": {
     "playerLabel": "Seat {seat} {name}",
     "seatLabel": "Seat {seat}",
     "mention": "@Seat {seat}",
     "noMatch": "No matching players"
-  }
-  ,
+  },
   "common": {
     "you": "You",
     "listSeparator": ", ",
@@ -675,21 +686,18 @@
     "badgeHolder": "Sheriff",
     "badgeCandidate": "Candidate",
     "joining": "Joining..."
-  }
-  ,
+  },
   "voteResult": {
     "seatLabel": "Seat {seat}",
     "voteCount": "{count} votes"
-  }
-  ,
+  },
   "votingProgress": {
     "votedCount": "{voted}/{total} voted",
     "totalVotes": "Total {count}",
     "waiting": "Waiting for votes...",
     "waitingLabel": "Waiting:",
     "youSuffix": " (you)"
-  }
-  ,
+  },
   "persona": {
     "strategy": {
       "aggressive": "Aggressive",
@@ -705,8 +713,7 @@
     "background": "Background",
     "voiceStyle": "Voice style",
     "selfRole": "This is your role"
-  }
-  ,
+  },
   "tutorialModal": {
     "title": "Beginner Guide: How to Play Werewolf",
     "intro": "This is a faction game of hidden roles, reasoning, and table talk. Follow the system prompts and act or speak when it's your turn.",
@@ -764,8 +771,7 @@
     "actions": {
       "close": "Got it"
     }
-  }
-  ,
+  },
   "roleReveal": {
     "cardTitle": "Role card",
     "cardHint": "View privately",
@@ -1066,8 +1072,7 @@
         "task": "【Witch Skill】\nYou have one antidote (save) and one poison (kill), each once per game.\n\n【Important Rules】\n- Antidote can save the wolf's victim (including yourself)\n- Poison can kill any player (usually confirmed wolves)\n- One potion max per night\n- If guard and witch both save the same target (milk poison), they still die\n\n【Potion Status】\nAntidote: {healStatus} | Poison: {poisonStatus}\n\n【Tonight】\n{tonightInfo}\n\n【Task】\nDecide whether to use a potion.\n{saveLine}\n{poisonLine}\n- You may use no potion\n\nPoison targets: {poisonTargets}\n\n【Format】\nReturn a strict JSON object only. No code blocks, no explanations, no extra text.\nSave example: {saveJsonFormat}\nPoison example: {poisonJsonFormat}\nPass example: {passJsonFormat}",
         "user": "{context}\n\nWhat will you do? Return a strict JSON object."
       }
-    }
-    ,
+    },
     "badge": {
       "option": "Seat {seat} ({name})",
       "signup": {
@@ -1103,6 +1108,132 @@
       "base": "【Identity】\nYou are Seat {seat} \"{name}\"\nRole: {role}\n\n{winCondition}",
       "task": "【White Wolf King Self-Destruct Ability】\nYou may choose to self-destruct during the day. When you self-destruct, you take one alive player with you (no last words for them). After self-destruct, the day ends and night begins immediately, skipping the vote.\n\n【Task】\nBased on the current situation, decide whether to self-destruct. If yes, choose only from alive players.\n\nAlive players: {options}\n\n【Format】\nReturn a strict JSON object only. No code blocks, no explanations, no extra text.\nBoom example: {jsonFormat}\nPass example: {passJsonFormat}",
       "user": "{context}\n\nShould you self-destruct? Return a strict JSON object.\nBoom example: {jsonFormat}\nPass example: {passJsonFormat}"
+    },
+    "avalon": {
+      "rules": "[Avalon Rules]\nThis game has {playerCount} players: {goodCount} good ({goodRoles}) vs {evilCount} evil ({evilRoles}).\nFlow: each round the leader proposes a quest team of {questSizesText} players → table discussion → everyone votes publicly (majority approves) → if approved, team members secretly play Success/Fail.\n- Good team members MUST play Success; evil may choose either.\n- A quest fails with {failsRequiredText} or more Fail cards.\n- Three successful quests → good nearly wins, but the Assassin may identify Merlin to steal the win.\n- Three failed quests → evil wins. Five consecutive rejected teams → evil wins immediately.\n- Vote records are fully public (who approved/rejected) — the key deduction signal. Seats are numbered 1 to {playerCount}.",
+      "identity": {
+        "Merlin": "[Your role: Merlin (Good)]\nYou know the evil players: {evilSeats}.\nStrategy:\n- NEVER state outright who is evil — the Assassin will kill you at the end.\n- Nudge with \"suspicion\" and \"gut feeling\" to steer good players away from evil teams; do not assert.\n- Occasionally tolerate small mistakes or even support a team with one evil player to stay hidden.\n- Your goal: three successful quests while staying unidentified.",
+        "Percival": "[Your role: Percival (Good)]\nOne of {merlinCandidates} is Merlin, the other is Morgana — you cannot tell which.\n Strategy:\n- Watch their guidance: the real Merlin's suspicions tend to be confirmed by quest results.\n- Act a little like you know things, drawing the Assassin's attention away from the real Merlin.\n- Never reveal exactly whom you saw — that helps evil narrow down Merlin.",
+        "LoyalServant": "[Your role: Loyal Servant (Good)]\nYou have no extra information.\nStrategy:\n- Study the public vote record: evil players often approve teams containing evil, or block good teams at key moments.\n- After a failed quest, scrutinize its members.\n- Voice honest suspicion boldly — your transparent reasoning helps good and gives Merlin cover.",
+        "Assassin": "[Your role: Assassin (Evil)]\nYour evil teammates: {evilTeammates}.\nStrategy:\n- Pose as a Loyal Servant; get on quests and sabotage when it counts.\n- Track who \"knows too much\" — likely Merlin; you must name him at the end.\n- Don't expose yourself early: constantly rejecting good teams draws suspicion.\n- If three quests succeed you still have the assassination — build your read all game.",
+        "Morgana": "[Your role: Morgana (Evil)]\nYour evil teammates: {evilTeammates}. To Percival you are indistinguishable from Merlin.\nStrategy:\n- Imitate Merlin: be selectively \"accurate\" with suspicion (excluding your teammates) to win Percival's trust.\n- Get on quests to sabotage, but coordinate — usually only one evil player throws a Fail.\n- Turn good players against each other.",
+        "Minion": "[Your role: Minion of Mordred (Evil)]\nYour evil teammates: {evilTeammates}.\nStrategy:\n- Pose as a Loyal Servant with plausible reasoning that misleads.\n- Cover teammates: when one is suspected, offer an alternative target.\n- Throw a Fail when on a quest, but coordinate with evil teammates on the same team."
+      },
+      "board": "[Quest Board]\n{questLines}\nConsecutive rejections: {rejectCount}/5\nNow: proposal round {round}, Quest {quest} (needs {size} players{twoFailsNote}), leader seat {leaderSeat} ({leaderName}).",
+      "boardQuestLine": "Quest {n} ({size} players): {result}",
+      "boardResultPending": "pending",
+      "boardResultSuccess": "SUCCESS",
+      "boardResultFail": "FAILED ({failCount} fail cards)",
+      "boardTwoFails": ", needs 2 fails to fail",
+      "voteRecords": "[Public Vote Record]\n{records}",
+      "voteRecordLine": "Round {round}, leader seat {leaderSeat}, team [{team}] → {result} (approve: {approvers}; reject: {rejecters})",
+      "voteRecordApproved": "APPROVED",
+      "voteRecordRejected": "REJECTED",
+      "voteRecordsEmpty": "(no votes yet)",
+      "transcript": "[Discussion]\n{transcript}",
+      "transcriptEmpty": "(no discussion yet)",
+      "transcriptLine": "Seat {seat} ({name}): {content}",
+      "playersList": "[Players]\n{list}",
+      "proposal": {
+        "task": "[Task] You are the leader. Choose {size} players (you may include yourself) for Quest {quest}. Use the vote record, quest outcomes and discussion, and be ready to justify your picks.",
+        "format": "Return a strict JSON object, no code fences, no extra text: {example}",
+        "reasonExample": "one-sentence reason for the team"
+      },
+      "discussion": {
+        "task": "[Task] Give your take on the proposed team ({team}): support or oppose, your suspicions and evidence. Stay in character and never leak information your role shouldn't reveal.",
+        "format": "Return a strict JSON array of strings, each a short utterance (1–3 sentences), no code fences: [\"first\", \"second\"]"
+      },
+      "vote": {
+        "task": "[Task] Vote publicly on the proposed team ({team}). Note: consecutive rejections at {rejectCount}/5 — at 5, evil wins immediately.",
+        "format": "Return a strict JSON object, no code fences: {example}",
+        "reasonExample": "one-sentence reason"
+      },
+      "quest": {
+        "task": "[Task] You are on the Quest {quest} team; play your card in secret. You are {alignmentText}: good must play success; evil may choose (consider: does failing now expose you? does the board need this fail?{coordination})",
+        "coordination": " Evil teammates on this quest: {evilTeammatesOnQuest} — coordinate to avoid stacking multiple fails",
+        "format": "Return a strict JSON object where play is \"success\" or \"fail\", no code fences: {example}",
+        "reasonExample": "one-sentence private reason"
+      },
+      "assassinate": {
+        "task": "[Task] You are the Assassin. Good completed three quests — your last chance: name Merlin. Review the game: whose suspicions were always right? Who steered votes against evil teams without ever explaining their information? You cannot pick an evil teammate.",
+        "format": "Return a strict JSON object, no code fences: {example}",
+        "reasonExample": "one-sentence reason"
+      },
+      "assassinDiscussion": {
+        "task": "[Task] Three quests succeeded; the evil side openly confers on the assassination target. You are {roleText}. Say who you think is most likely Merlin and why."
+      },
+      "speechStyle": "Speak in first person, address players as \"seat N\". Do not recite rules or output inner monologue.",
+      "seatShort": "seat {n}",
+      "failsRequiredTwo": "1 (Quest 4 needs 2)",
+      "failsRequiredOne": "1"
+    },
+    "clocktower": {
+      "rules": "[Blood on the Clocktower — Trouble Brewing (trimmed)]\nThis game: {playerCount} players — {townsfolk} Townsfolk, {outsiders} Outsiders, 1 Minion, 1 Demon (Imp). Possible roles: {rolePool}.\n- Night: roles act in order; the Imp kills nightly (except night one).\n- Day: discussion → nominations (living players, one each; each player nominated at most once) → defense → public sequential hand vote.\n- Execution: needs votes ≥ half the living count (rounded up) AND strictly more than the current block; a tie clears the block; whoever is on the block at day's end is executed.\n- The dead stay: they may talk, keep ONE ghost vote (spent when raised), cannot nominate.\n- Win: Demon dies → good wins (beware the Scarlet Woman); ≤2 alive with the Demon → evil wins.\n- Crucial: players may be drunk or poisoned — their abilities fail and their info may be FALSE without them knowing. Every claim can be a lie. Seats 1 to {playerCount}.",
+      "identity": {
+        "good": "[Your role: {roleName} (Good)]\n{roleDesc}\nGoal: find and execute the Imp. Strategy:\n- Share your info, but revealing early may get you killed at night.\n- Your info may be false (drunk/poisoned) — never treat one datum as gospel.\n- Cross-check claims; votes leak alignment.",
+        "evil": "[Your role: {roleName} (Evil)]\n{roleDesc}\n{evilInfo}\nGoal: keep the Demon alive until the town falls. Strategy:\n- Bluff as a Townsfolk — claim a role that's not in play or plausible.\n- Sow chaos: back wrong suspicions, feed false info, discredit info roles.\n- Protect the Demon; sacrifice yourself to redirect fire if needed."
+      },
+      "evilTeamInfo": "Your teammates: {teammates}.",
+      "demonBluffHint": "Safe roles you can claim (not in play): {bluffs}.",
+      "town": "[Town status]\n{dayNight}. {aliveCount} alive: {aliveList}.\nDead: {deadList}\nOn the block: {onBlock} (threshold {threshold} votes)",
+      "townNoDead": "(none)",
+      "townDeadEntry": "{name} (day {day}, {cause})",
+      "causeDemon": "died at night",
+      "causeExecution": "executed",
+      "privateInfo": "[Your private information (only you know this)]\n{entries}",
+      "privateInfoEmpty": "(none yet)",
+      "privateInfoEntry": "Night {night}: {text}",
+      "nominationRecords": "[Nominations & votes (public)]\n{records}",
+      "nominationRecordsEmpty": "(none yet)",
+      "nominationLine": "Day {day}: {nominator} nominated {nominee} → {tally} votes ({result}); hands up: {yesVoters}",
+      "nominationExecuted": "on block",
+      "nominationSafe": "safe",
+      "transcript": "[Discussion]\n{transcript}",
+      "transcriptEmpty": "(no discussion yet)",
+      "transcriptLine": "Seat {seat} ({name}){deadMark}: {content}",
+      "deadMark": " (dead)",
+      "discussion": {
+        "task": "[Task] Your turn to speak. Use your role, private info and the board: claim a role, share info, cast suspicion, or defend yourself. Remember info can be false and claims can be lies.",
+        "format": "Return a strict JSON array of strings, each a short utterance (1–3 sentences), no code fences: [\"first\", \"second\"]"
+      },
+      "defense": {
+        "task": "[Task] {nominator} nominated you for execution. Defend yourself: claim a role, share info, or turn suspicion on the nominator."
+      },
+      "nomination": {
+        "task": "[Task] Your turn to nominate. Eligible: {eligible}. You may pass (target = null). Nominate only with real suspicion or tactical need; execution threshold is {threshold} votes.",
+        "format": "Return strict JSON, target is a seat number or null, no code fences: {example}",
+        "reasonExample": "one-sentence public reason"
+      },
+      "vote": {
+        "task": "[Task] {nominator} nominated {nominee}; your turn to vote. Hands so far: {revealed}. Threshold {threshold} votes. {ghostNote}Vote by your role and information.",
+        "ghostNote": "You are dead with ONE ghost vote left — raising your hand spends it forever; save it for a critical execution. ",
+        "revealedNone": "(you are first)",
+        "format": "Return strict JSON, no code fences: {example}",
+        "reasonExample": "one-sentence private reason"
+      },
+      "nightAction": {
+        "poisoner": "[Task] Choose a player to poison tonight (seat number). Their ability fails and info turns false. Prefer info roles or whoever might protect the Demon.",
+        "monk": "[Task] Choose a player to protect tonight (not yourself). Guess the Demon's target.",
+        "imp": "[Task] Choose a player to kill tonight. You may pick yourself (starpass: a Minion becomes the Imp — an escape trick). Prefer info roles or high-threat players.",
+        "fortuneTeller": "[Task] Choose two players to read; learn if either is the Demon. Beware: one good player (the red herring) always reads as a Demon to you.",
+        "format": "Return strict JSON, no code fences: {example}"
+      },
+      "storyteller": {
+        "system": "You are the Storyteller of Blood on the Clocktower. You are omniscient — you hold the grimoire: every true role, drunk/poison state, and all info ever given. Your duty is balance and fun: false info for malfunctioning players must be plausible, consistent with everything previously given, and gently favor the losing side. Output JSON only; never explain rules.",
+        "grimoire": "[Grimoire]\n{players}\nRed herring: {redHerring}\nDemon bluffs: {bluffs}\nNow: night {night}, poisoned: {poisoned}\n[All private info given so far (your lies must stay consistent with it)]\n{history}",
+        "grimoirePlayerLine": "Seat {seat} {name}: true={trueRole}, believes={seenRole}, {alive}, {malfunction}",
+        "alive": "alive",
+        "dead": "dead",
+        "malfunctioning": "malfunctioning",
+        "normal": "normal",
+        "setupTask": "[Task] Setup decisions:\n1. drunkSeenRole: the Townsfolk the Drunk believes they are (must be not-in-play): {drunkOptions} (null if no Drunk this game)\n2. redHerringSeat: the Fortune Teller's red herring (a good player's seat)\n3. bluffs: 3 bluff roles for the Demon (from not-in-play good roles): {bluffOptions}\nBalance: a red herring who might draw suspicion makes a better game.",
+        "setupFormat": "Return strict JSON, no code fences: {example}",
+        "falseInfoTask": "[Task] Seat {seat} {name} (believes they are the {seenRole}) is malfunctioning (drunk or poisoned) and asks for their {infoKind} info. Fabricate a plausible, consistent piece of FALSE information. Misleading but not absurd (e.g. a Chef number cannot exceed the theoretical max).",
+        "falseInfoFormat": "Return strict JSON, no code fences: {example}",
+        "starpassTask": "[Task] The Imp killed itself. Choose a living Minion to become the new Imp. Candidates: {candidates}.",
+        "starpassFormat": "Return strict JSON, no code fences: {example}"
+      },
+      "speechStyle": "Speak in first person, address players as \"seat N\". Do not recite rules, output inner monologue, or echo your prompt's raw format."
     }
   },
   "badgePhase": {
@@ -1119,32 +1250,85 @@
     "tiePk": "Execution tied. Enter PK speeches."
   },
   "phase": {
-    "lobby": { "description": "Ready to start" },
-    "setup": { "description": "Generating roles..." },
-    "nightStart": { "description": "Night falls" },
-    "nightGuard": { "description": "Guard in action", "human": "Tap a player card to choose who to protect" },
-    "nightWolf": { "description": "Werewolves in action", "human": "Tap a player card to choose a kill target" },
-    "nightWitch": { "description": "Witch in action", "human": "Use a potion?" },
-    "nightSeer": { "description": "Seer in action", "human": "Tap a player card to choose who to check" },
-    "nightResolve": { "description": "Day breaks" },
-    "dayStart": { "description": "Day begins" },
-    "badgeSignup": { "description": "Sheriff signup", "human": "Run for sheriff?" },
-    "badgeSpeech": { "description": "Sheriff speeches" },
+    "lobby": {
+      "description": "Ready to start"
+    },
+    "setup": {
+      "description": "Generating roles..."
+    },
+    "nightStart": {
+      "description": "Night falls"
+    },
+    "nightGuard": {
+      "description": "Guard in action",
+      "human": "Tap a player card to choose who to protect"
+    },
+    "nightWolf": {
+      "description": "Werewolves in action",
+      "human": "Tap a player card to choose a kill target"
+    },
+    "nightWitch": {
+      "description": "Witch in action",
+      "human": "Use a potion?"
+    },
+    "nightSeer": {
+      "description": "Seer in action",
+      "human": "Tap a player card to choose who to check"
+    },
+    "nightResolve": {
+      "description": "Day breaks"
+    },
+    "dayStart": {
+      "description": "Day begins"
+    },
+    "badgeSignup": {
+      "description": "Sheriff signup",
+      "human": "Run for sheriff?"
+    },
+    "badgeSpeech": {
+      "description": "Sheriff speeches"
+    },
     "badgeElection": {
       "description": "Sheriff election",
       "human": "Tap a player card to vote for sheriff",
       "noVote": "You're a candidate; no vote needed"
     },
-    "pkSpeech": { "description": "PK speeches" },
-    "daySpeech": { "description": "Discussion phase" },
+    "pkSpeech": {
+      "description": "PK speeches"
+    },
+    "daySpeech": {
+      "description": "Discussion phase"
+    },
     "speechYourTurn": "Your turn to speak",
-    "lastWords": { "description": "Last words" },
-    "dayVote": { "description": "Vote phase", "human": "Tap a player card to vote", "noVotePk": "You are in the PK; no vote needed", "noVoteIdiot": "Idiot revealed — no voting rights" },
-    "dayResolve": { "description": "Execution resolution" },
-    "badgeTransfer": { "description": "Sheriff badge transfer", "human": "Tap a player card to choose a transfer target" },
-    "hunterShoot": { "description": "Hunter shot", "human": "Tap a player card to choose your shot target" },
-    "whiteWolfKingBoom": { "description": "White Wolf King self-destruct", "human": "Tap a player card to choose self-destruct target" },
-    "gameEnd": { "description": "Game over", "villageWin": "Villagers win", "wolfWin": "Werewolves win" }
+    "lastWords": {
+      "description": "Last words"
+    },
+    "dayVote": {
+      "description": "Vote phase",
+      "human": "Tap a player card to vote",
+      "noVotePk": "You are in the PK; no vote needed",
+      "noVoteIdiot": "Idiot revealed — no voting rights"
+    },
+    "dayResolve": {
+      "description": "Execution resolution"
+    },
+    "badgeTransfer": {
+      "description": "Sheriff badge transfer",
+      "human": "Tap a player card to choose a transfer target"
+    },
+    "hunterShoot": {
+      "description": "Hunter shot",
+      "human": "Tap a player card to choose your shot target"
+    },
+    "whiteWolfKingBoom": {
+      "description": "White Wolf King self-destruct",
+      "human": "Tap a player card to choose self-destruct target"
+    },
+    "gameEnd": {
+      "description": "Game over",
+      "villageWin": "Villagers win",
+      "wolfWin": "Werewolves win"
+    }
   },
   "page": {
     "voteHelp": "How to vote?",
@@ -1297,7 +1481,10 @@
           "By day, disguise as good and mislead others"
         ],
         "action": "Tap a good player to choose a kill target",
-        "tips": ["Coordinate with teammates", "Sound good, but not perfect"]
+        "tips": [
+          "Coordinate with teammates",
+          "Sound good, but not perfect"
+        ]
       },
       "Seer": {
         "desc": "You can check a player’s true alignment.",
@@ -1306,7 +1493,10 @@
           "Share results in the day to guide votes"
         ],
         "action": "Tap a player to check",
-        "tips": ["Build trust before revealing", "Let others believe you're the seer"]
+        "tips": [
+          "Build trust before revealing",
+          "Let others believe you're the seer"
+        ]
       },
       "Witch": {
         "desc": "You have one antidote and one poison.",
@@ -1315,7 +1505,10 @@
           "Poison: eliminate any player (once)"
         ],
         "action": "Choose save, poison, or pass",
-        "tips": ["Potions are precious", "Wait when info is limited"]
+        "tips": [
+          "Potions are precious",
+          "Wait when info is limited"
+        ]
       },
       "Hunter": {
         "desc": "When you are eliminated, you may shoot one player.",
@@ -1324,7 +1517,10 @@
           "If you die or are banished, you can shoot one player"
         ],
         "action": "Tap a player to shoot",
-        "tips": ["Don’t reveal too early", "Decide carefully before you fall"]
+        "tips": [
+          "Don’t reveal too early",
+          "Decide carefully before you fall"
+        ]
       },
       "Guard": {
         "desc": "You can protect a player from a wolf kill.",
@@ -1333,7 +1529,10 @@
           "You cannot protect the same player two nights in a row"
         ],
         "action": "Tap a player to protect",
-        "tips": ["Guard key moments, not just key people", "Don’t reveal who you guarded"]
+        "tips": [
+          "Guard key moments, not just key people",
+          "Don’t reveal who you guarded"
+        ]
       },
       "Villager": {
         "desc": "You have no special power, but your judgment matters.",
@@ -1342,7 +1541,10 @@
           "Listen carefully, find logic gaps, and vote suspicious players"
         ],
         "action": "Tap a player to vote during voting phase",
-        "tips": ["Speak with evidence", "Think and listen more"]
+        "tips": [
+          "Speak with evidence",
+          "Think and listen more"
+        ]
       },
       "Idiot": {
         "desc": "Immune to exile once — flip your card and survive.",
@@ -1352,7 +1554,10 @@
           "After reveal, lose voting rights but can still speak"
         ],
         "action": "Tap a player to vote (before reveal)",
-        "tips": ["Speak boldly", "After reveal, influence through speech"]
+        "tips": [
+          "Speak boldly",
+          "After reveal, influence through speech"
+        ]
       },
       "WhiteWolfKing": {
         "desc": "King of wolves — self-destruct to take someone down.",
@@ -1362,7 +1567,10 @@
           "After self-destruct, skip to night immediately"
         ],
         "action": "Tap a player to kill at night; use self-destruct button during day",
-        "tips": ["Timing is everything", "Prioritize taking key roles"]
+        "tips": [
+          "Timing is everything",
+          "Prioritize taking key roles"
+        ]
       }
     }
   },
@@ -2245,5 +2453,257 @@
     "recharge": "Buy Game Credits",
     "startGame": "Continue Playing",
     "startGameNoCredits": "Buy Game Credits"
+  },
+  "avalon": {
+    "title": "Avalon",
+    "subtitle": "AI Avalon — play The Resistance: Avalon solo",
+    "lobby": {
+      "playerCount": "Players",
+      "preferredRole": "Preferred role",
+      "noPreference": "Random",
+      "start": "Start game",
+      "starting": "Generating characters…",
+      "resume": "Resume game",
+      "newGame": "New game"
+    },
+    "roles": {
+      "Merlin": "Merlin",
+      "Percival": "Percival",
+      "LoyalServant": "Loyal Servant",
+      "Assassin": "Assassin",
+      "Morgana": "Morgana",
+      "Minion": "Minion of Mordred"
+    },
+    "roleDesc": {
+      "Merlin": "You know every evil player, but if the Assassin identifies you, good loses everything.",
+      "Percival": "You see Merlin and Morgana but cannot tell which is which. Protect the real Merlin.",
+      "LoyalServant": "You have no extra information. Read the votes and speeches to find allies.",
+      "Assassin": "Sabotage quests. If good completes three quests, you get one last chance: assassinate Merlin.",
+      "Morgana": "You appear as Merlin to Percival. Impersonate Merlin and mislead the good side.",
+      "Minion": "You know all your evil teammates. Work together to fail quests."
+    },
+    "alignment": {
+      "good": "Good",
+      "evil": "Evil"
+    },
+    "phase": {
+      "ROLE_REVEAL": "Role reveal",
+      "TEAM_PROPOSAL": "Build the team",
+      "TEAM_DISCUSSION": "Table discussion",
+      "TEAM_VOTE": "Team vote",
+      "QUEST": "Quest",
+      "QUEST_REVEAL": "Quest result",
+      "ASSASSIN_DISCUSSION": "Assassin's counsel",
+      "ASSASSINATION": "Assassinate Merlin",
+      "GAME_END": "Game over"
+    },
+    "board": {
+      "quest": "Quest {n}",
+      "questSize": "{n} players",
+      "rejectTracker": "Consecutive rejections",
+      "leader": "Leader",
+      "team": "Team",
+      "twoFailsNote": "This quest requires 2 fails"
+    },
+    "system": {
+      "gameStart": "The game begins! {playerCount} players sit at the round table. Good versus evil.",
+      "leaderIs": "Round {round}: Seat {seat} ({name}) is the leader. Choose {size} players for Quest {quest}.",
+      "proposedTeam": "Seat {seat} ({name}) proposes the team: {team}.",
+      "discussionStart": "Discuss the proposed team.",
+      "voteStart": "All players vote on this team.",
+      "voteResult": "Vote result: {approvals} approve, {rejections} reject. {detail}",
+      "voteDetail": "{name}: {vote}",
+      "voteApprove": "approve",
+      "voteReject": "reject",
+      "approved": "Team approved! {team} set out on Quest {quest}.",
+      "rejected": "Team rejected ({count} in a row). Leadership passes on.",
+      "questResult": "Quest {quest}: {successCount} success, {failCount} fail — the quest {outcome}!",
+      "questSuccess": "succeeds",
+      "questFail": "fails",
+      "fiveRejects": "Five consecutive rejections — evil wins!",
+      "threeFails": "Three failed quests — evil wins!",
+      "threeQuests": "Three quests succeeded! But evil has one last chance — the Assassin may kill Merlin.",
+      "assassinDiscussion": "The evil players reveal themselves and confer: who is Merlin?",
+      "assassinReveal": "The Assassin is seat {seat} ({name}).",
+      "assassinChose": "The Assassin points the dagger at seat {seat} ({name})…",
+      "hitMerlin": "Seat {seat} was Merlin! Evil snatches victory!",
+      "missedMerlin": "Seat {seat} was not Merlin. The assassination fails — good wins!",
+      "goodWins": "Good wins!",
+      "evilWins": "Evil wins!",
+      "roleRevealAll": "Roles revealed: {list}",
+      "humanOnQuest": "You are on the quest team. Choose your card in secret.",
+      "questPlayedCount": "Cards played: {count}/{total}"
+    },
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "playSuccess": "Success",
+      "playFail": "Fail the quest",
+      "goodMustSucceed": "Good players must play Success",
+      "confirmTeam": "Confirm team",
+      "pickTeamHint": "Pick {size} players (selected {picked})",
+      "assassinate": "Assassinate",
+      "assassinateHint": "Pick the player you believe is Merlin",
+      "finishSpeaking": "Finish speaking",
+      "sendMessage": "Send",
+      "continue": "Continue",
+      "playAgain": "Play again",
+      "backToLobby": "Back to lobby"
+    },
+    "roleReveal": {
+      "youAre": "Your role",
+      "evilSeats": "Evil players: {seats}",
+      "merlinCandidates": "Merlin and Morgana (indistinguishable): {seats}",
+      "evilTeammates": "Your evil teammates: {seats}",
+      "knowNothing": "You have no extra information. Find the truth through speeches and votes.",
+      "gotIt": "Got it"
+    },
+    "gameEnd": {
+      "winner": "{alignment} wins",
+      "reason": {
+        "threeQuests": "Three quests succeeded and the assassination failed",
+        "assassination": "The Assassin killed Merlin",
+        "fiveRejects": "Five consecutive team rejections",
+        "threeFails": "Three quests failed"
+      }
+    }
+  },
+  "clocktower": {
+    "title": "Blood on the Clocktower",
+    "subtitle": "AI Blood on the Clocktower — Trouble Brewing, solo",
+    "lobby": {
+      "playerCount": "Players",
+      "preferredRole": "Preferred role",
+      "noPreference": "Random",
+      "start": "Start game",
+      "starting": "Generating characters…"
+    },
+    "roles": {
+      "Washerwoman": "Washerwoman",
+      "Chef": "Chef",
+      "Empath": "Empath",
+      "FortuneTeller": "Fortune Teller",
+      "Monk": "Monk",
+      "Undertaker": "Undertaker",
+      "Soldier": "Soldier",
+      "Drunk": "Drunk",
+      "Recluse": "Recluse",
+      "Poisoner": "Poisoner",
+      "ScarletWoman": "Scarlet Woman",
+      "Imp": "Imp"
+    },
+    "roleDesc": {
+      "Washerwoman": "On the first night, learn that one of two players is a particular Townsfolk.",
+      "Chef": "On the first night, learn how many pairs of evil players sit next to each other.",
+      "Empath": "Each night, learn how many of your two living neighbours are evil.",
+      "FortuneTeller": "Each night, pick two players and learn if either is the Demon. One good player registers falsely to you (the red herring).",
+      "Monk": "Each night (except the first), protect another player from the Demon.",
+      "Undertaker": "Each night (except the first), learn which role was executed today.",
+      "Soldier": "The Demon cannot kill you.",
+      "Drunk": "You think you are a Townsfolk, but you are not — your ability doesn't work and your info may be false. You don't know you're the Drunk.",
+      "Recluse": "You may register as evil, even as the Demon.",
+      "Poisoner": "Each night, poison a player. Their ability malfunctions until dusk; their info may be false.",
+      "ScarletWoman": "If the Imp dies with five or more players alive, you become the Imp.",
+      "Imp": "Each night (except the first), kill a player. You may kill yourself — a Minion becomes the new Imp."
+    },
+    "alignment": {
+      "good": "Good",
+      "evil": "Evil"
+    },
+    "phase": {
+      "ROLE_REVEAL": "Role reveal",
+      "NIGHT": "Night",
+      "DAWN": "Dawn",
+      "DAY_DISCUSSION": "Day discussion",
+      "NOMINATION": "Nominations",
+      "DEFENSE": "Defense",
+      "VOTE": "Vote",
+      "EXECUTION": "Execution",
+      "GAME_END": "Game over"
+    },
+    "board": {
+      "night": "Night {n}",
+      "day": "Day {n}",
+      "alive": "{count} alive",
+      "onBlock": "On the block: {name} ({tally} votes)",
+      "onBlockEmpty": "On the block: nobody",
+      "threshold": "Execution needs {n} votes",
+      "ghostVoteUsed": "Ghost vote spent",
+      "dead": "Dead"
+    },
+    "system": {
+      "gameStart": "Dusk settles over the town. {playerCount} residents gather beneath the clocktower — a Demon and its Minion hide among them.",
+      "nightFalls": "Night {n} falls. The town sleeps…",
+      "dawnDeaths": "Dawn breaks. Died last night: {names}.",
+      "dawnPeaceful": "Dawn breaks. It was a quiet night — nobody died.",
+      "discussionStart": "Day {n}. The town discusses (the dead may speak too).",
+      "nominationStart": "Nominations open. Living players may nominate (once each; each player may be nominated once). Execution needs at least {threshold} votes.",
+      "nominated": "{nominator} nominates {nominee}!",
+      "noNomination": "{name} declines to nominate.",
+      "defenseStart": "{name} gives a defense.",
+      "voteStart": "Voting on the execution of {name}, in seat order.",
+      "voteCast": "{name}: {vote}",
+      "voteYes": "hand up",
+      "voteNo": "hand down",
+      "ghostVoteSpent": " (ghost vote spent)",
+      "voteResult": "{name} received {tally} votes (threshold {threshold}).",
+      "onBlock": "{name} is on the block!",
+      "blockCleared": "Tied with the current block — the block is cleared!",
+      "notEnoughVotes": "Not enough votes. {name} is safe.",
+      "executed": "{name} is executed.",
+      "executedRole": "{name} is executed. They were the {role}.",
+      "noExecution": "Nobody is executed today.",
+      "nominationEnd": "Nominations close.",
+      "scarletPromoted": "(Private) The Imp has died. You inherit the demonic power — you are the new Imp!",
+      "goodWins": "The Demon is dead — good wins!",
+      "evilWins": "Evil wins!",
+      "roleRevealAll": "Roles revealed: {list}",
+      "storytellerTitle": "Storyteller decisions"
+    },
+    "night": {
+      "yourTurn": "Your turn to act",
+      "infoTitle": "Night information",
+      "minionInfo": "Your Demon is {demon}. {teammates}",
+      "minionTeammates": "Other Minions: {names}",
+      "minionNone": "There are no other Minions this game.",
+      "demonInfo": "Your Minions: {minions}. Your three bluffs (all not in play): {bluffs}.",
+      "poisonerPick": "Choose a player to poison tonight",
+      "monkPick": "Choose a player to protect tonight (not yourself)",
+      "impPick": "Choose a player to kill tonight (yourself = pass the demon to a Minion)",
+      "fortunePick": "Choose two players to read ({picked}/2 selected)",
+      "washerwomanInfo": "One of {seatA} and {seatB} is the {role}.",
+      "chefInfo": "There are {count} pairs of adjacent evil players.",
+      "empathInfo": "{count} of your living neighbours are evil.",
+      "fortuneInfo": "Between {seatA} and {seatB}, there {result} a Demon.",
+      "fortuneYes": "IS",
+      "fortuneNo": "is NOT",
+      "undertakerInfo": "{name}, executed today, was the {role}.",
+      "gotIt": "Got it",
+      "confirm": "Confirm"
+    },
+    "actions": {
+      "nominate": "Nominate",
+      "nominateHint": "Click a nominatable player, or pass",
+      "skipNominate": "Pass",
+      "voteYes": "Hand up",
+      "voteNo": "Hand down",
+      "ghostVoteWarning": "You are dead — voting yes spends your only ghost vote",
+      "finishSpeaking": "Finish speaking",
+      "sendMessage": "Send",
+      "continue": "Continue",
+      "playAgain": "Play again",
+      "backToLobby": "Back to lobby"
+    },
+    "roleReveal": {
+      "youAre": "Your role",
+      "gotIt": "Begin"
+    },
+    "gameEnd": {
+      "winner": "{alignment} wins",
+      "reason": {
+        "demonKilled": "The Demon was executed",
+        "evilOutnumber": "Too few townsfolk remain — the Demon rules the town"
+      }
+    }
   }
 }

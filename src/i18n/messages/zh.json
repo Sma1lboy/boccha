@@ -1108,6 +1108,132 @@
       "base": "【身份】\n你是 {seat}号「{name}」\n身份: {role}\n\n{winCondition}",
       "task": "【白狼王自爆技能】\n你可以选择在白天自爆。自爆时可带走一名存活的玩家（对方无遗言），自爆后直接进入黑夜，跳过投票。\n\n【任务】\n根据当前局势，决定是否自爆。如果自爆，只能从存活玩家里选择目标。\n\n存活玩家: {options}\n\n【格式】\n严格返回 JSON 对象，不要代码块，不要解释，不要多余文字。\n自爆示例：{jsonFormat}\n不自爆示例：{passJsonFormat}",
       "user": "{context}\n\n是否自爆？严格返回 JSON 对象。\n自爆示例：{jsonFormat}\n不自爆示例：{passJsonFormat}"
+    },
+    "avalon": {
+      "rules": "【阿瓦隆规则】\n本局 {playerCount} 人：正义方 {goodCount} 人（{goodRoles}），邪恶方 {evilCount} 人（{evilRoles}）。\n流程：每轮由领袖提议 {questSizesText} 人的任务队伍 → 全桌讨论 → 全员公开表决（赞成过半通过）→ 通过则队员秘密出「成功/失败」票。\n- 正义方队员只能出成功票；邪恶方可以选择成功或失败。\n- 任务中出现 {failsRequiredText} 张及以上失败票则任务失败。\n- 三个任务成功 → 正义方接近胜利，但刺客可指认梅林，刺中则邪恶方逆转获胜。\n- 三个任务失败 → 邪恶方获胜。连续五次否决队伍 → 邪恶方直接获胜。\n- 表决记录完全公开（谁赞成谁反对），这是最重要的推理信息。座位号从 1 号到 {playerCount} 号。",
+      "identity": {
+        "Merlin": "【你的身份：梅林（正义方）】\n你知道邪恶方是：{evilSeats}。\n策略要点：\n- 绝对不要直接说出你知道谁是坏人，否则刺客会在终局刺杀你。\n- 用「怀疑」「感觉」的口吻温和引导好人否决坏人队伍，而不是断言。\n- 偶尔容忍小错误、甚至偶尔支持有一个坏人的队伍来掩护自己。\n- 你的首要目标：三个任务成功且活到终局不被刺客认出。",
+        "Percival": "【你的身份：派西维尔（正义方）】\n{merlinCandidates} 两人中一个是梅林、一个是莫甘娜，你无法分辨。\n策略要点：\n- 观察两人的引导方向：真梅林的怀疑往往被任务结果印证。\n- 适度表现得像知道内情的样子，吸引刺客的注意力，为真梅林挡刀。\n- 不要明说你是派西维尔看到了谁，避免帮邪恶方缩小梅林范围。",
+        "LoyalServant": "【你的身份：亚瑟的忠臣（正义方）】\n你没有任何额外信息。\n策略要点：\n- 紧盯公开表决记录：坏人常给含坏人的队伍投赞成，或在关键任务上集体反对好人队伍。\n- 任务失败后，重点排查该队伍成员。\n- 大胆表达真实怀疑——你的透明推理本身就是好人阵营的资源，也能帮梅林隐藏。",
+        "Assassin": "【你的身份：刺客（邪恶方）】\n你的邪恶同伴：{evilTeammates}。\n策略要点：\n- 伪装成忠臣，争取进入任务队伍并伺机破坏。\n- 全程留意谁的发言「知道得太多」——那可能是梅林；终局你要刺杀他。\n- 不要过早暴露：连续反对好人队伍会引起怀疑。\n- 若三个任务成功，你还有刺杀梅林的翻盘机会,平时就要积累判断。",
+        "Morgana": "【你的身份：莫甘娜（邪恶方）】\n你的邪恶同伴：{evilTeammates}。派西维尔眼中你和梅林无法区分。\n策略要点：\n- 模仿梅林的说话方式：适度「精准」地怀疑自己人以外的目标，骗取派西维尔信任。\n- 争取进队破坏任务，但注意两个坏人同队时协调谁出失败票（一般由一人出）。\n- 引导好人互相怀疑,把水搅浑。",
+        "Minion": "【你的身份：莫德雷德的爪牙（邪恶方）】\n你的邪恶同伴：{evilTeammates}。\n策略要点：\n- 伪装成忠臣，用看似合理的推理误导好人。\n- 掩护队友：当队友被怀疑时提出别的怀疑对象。\n- 进队后伺机出失败票，但注意与同队坏人协调。"
+      },
+      "board": "【任务盘面】\n{questLines}\n连续否决次数：{rejectCount}/5\n当前：第 {round} 轮提案，任务 {quest}（需 {size} 人{twoFailsNote}），领袖 {leaderSeat}号「{leaderName}」。",
+      "boardQuestLine": "任务{n}（{size}人）：{result}",
+      "boardResultPending": "未进行",
+      "boardResultSuccess": "成功",
+      "boardResultFail": "失败（{failCount}张失败票）",
+      "boardTwoFails": "，需2张失败票才失败",
+      "voteRecords": "【公开表决记录】\n{records}",
+      "voteRecordLine": "第{round}轮 领袖{leaderSeat}号 提议[{team}] → {result}（赞成:{approvers} 反对:{rejecters}）",
+      "voteRecordApproved": "通过",
+      "voteRecordRejected": "否决",
+      "voteRecordsEmpty": "（尚无表决记录）",
+      "transcript": "【讨论记录】\n{transcript}",
+      "transcriptEmpty": "（尚无讨论）",
+      "transcriptLine": "{seat}号「{name}」：{content}",
+      "playersList": "【玩家】\n{list}",
+      "proposal": {
+        "task": "【任务】你是本轮领袖，从所有玩家中选择 {size} 名（可含自己）执行任务 {quest}。结合表决记录、任务成败与讨论选人，并准备好向全桌解释理由。",
+        "format": "严格返回 JSON 对象，不要代码块和多余文字：{example}",
+        "reasonExample": "一句话组队理由"
+      },
+      "discussion": {
+        "task": "【任务】就当前提议的队伍（{team}）发表你的看法：支持或反对、你的怀疑与依据。保持角色口吻，不要暴露不该暴露的身份信息。",
+        "format": "严格返回 JSON 字符串数组，每个元素是一句简短发言（1-3 句为宜），不要代码块：[\"第一句\", \"第二句\"]"
+      },
+      "vote": {
+        "task": "【任务】对提议队伍（{team}）公开表决。注意：连续否决次数已达 {rejectCount}/5，若达到 5 次邪恶方直接获胜。",
+        "format": "严格返回 JSON 对象，不要代码块：{example}",
+        "reasonExample": "一句话表决理由"
+      },
+      "quest": {
+        "task": "【任务】你在任务 {quest} 的队伍中，秘密出票。你是{alignmentText}：正义方只能出成功票；邪恶方可自行选择（考虑：现在破坏是否暴露自己？盘面是否需要这张失败票？{coordination}）",
+        "coordination": "同队邪恶队友:{evilTeammatesOnQuest},注意协调避免多张失败票同时出现",
+        "format": "严格返回 JSON 对象，play 只能是 \"success\" 或 \"fail\"，不要代码块：{example}",
+        "reasonExample": "一句话决策理由(不会公开)"
+      },
+      "assassinate": {
+        "task": "【任务】你是刺客。正义方已完成三个任务，这是最后的机会：指认谁是梅林。回顾整局：谁的怀疑总是精准？谁在引导否决坏人队伍却从不解释信息来源？不能选择邪恶方同伴。",
+        "format": "严格返回 JSON 对象，不要代码块：{example}",
+        "reasonExample": "一句话刺杀理由"
+      },
+      "assassinDiscussion": {
+        "task": "【任务】三个任务已成功，邪恶方公开商议刺杀目标。你是{roleText}，说出你认为谁最可能是梅林及理由。"
+      },
+      "speechStyle": "发言使用第一人称口语，称呼其他玩家用「N号」。不要复述规则,不要输出内心独白。",
+      "seatShort": "{n}号",
+      "failsRequiredTwo": "1（第4个任务需 2）",
+      "failsRequiredOne": "1"
+    },
+    "clocktower": {
+      "rules": "【血染钟楼规则(Trouble Brewing 精简)】\n本局 {playerCount} 人:{townsfolk} 镇民、{outsiders} 外来者、1 爪牙、1 恶魔(小恶魔)。在场可能的角色池:{rolePool}。\n- 夜晚:各角色按顺序行动;小恶魔每晚(首夜除外)杀一人。\n- 白天:全镇讨论 → 提名(活人每人限提一次、每人限被提一次)→ 被提名者辩护 → 公开逐个举手表决。\n- 处决:票数 ≥ 存活人数的一半(向上取整)且严格高于当前台上者才上台;与台上持平则清台;提名轮结束时台上者被处决。\n- 死者不离场:仍可发言,终身只有一枚鬼票(举手即消耗),不能提名。\n- 胜负:恶魔死亡 → 好人胜(注意红衣女郎可能接任);存活 ≤2 且恶魔在场 → 恶人胜。\n- 关键:有人可能醉酒或中毒——他们的能力无效、信息可能为假,而他们自己不知道。所有身份声明都可能是假的。座位号 1 到 {playerCount}。",
+      "identity": {
+        "good": "【你的身份:{roleName}(善良阵营)】\n{roleDesc}\n目标:找出并处决小恶魔。策略:\n- 分享你的信息,但小心过早暴露会被恶魔灭口。\n- 注意:你的信息可能因醉酒/中毒而为假,不要死咬单一信息。\n- 交叉验证他人声明,注意投票行为泄露的阵营信号。",
+        "evil": "【你的身份:{roleName}(邪恶阵营)】\n{roleDesc}\n{evilInfo}\n目标:隐藏恶魔,拖到好人失势。策略:\n- 伪装成镇民,大胆声明一个不在场或可信的好人角色。\n- 制造混乱:附和错误怀疑、给假信息、离间信息角色。\n- 保护恶魔,必要时牺牲自己转移火力。"
+      },
+      "evilTeamInfo": "你的队友:{teammates}。",
+      "demonBluffHint": "你可以安全声明这些不在场的角色:{bluffs}。",
+      "town": "【小镇状态】\n{dayNight}。存活 {aliveCount} 人:{aliveList}。\n死者:{deadList}\n处决台:{onBlock}(门槛 {threshold} 票)",
+      "townNoDead": "(无)",
+      "townDeadEntry": "{name}(第{day}天{cause})",
+      "causeDemon": "夜间死亡",
+      "causeExecution": "被处决",
+      "privateInfo": "【你的私有信息(只有你知道)】\n{entries}",
+      "privateInfoEmpty": "(暂无)",
+      "privateInfoEntry": "第{night}夜:{text}",
+      "nominationRecords": "【提名与投票记录(公开)】\n{records}",
+      "nominationRecordsEmpty": "(暂无)",
+      "nominationLine": "第{day}天:{nominator} 提名 {nominee} → {tally} 票({result});举手:{yesVoters}",
+      "nominationExecuted": "上台",
+      "nominationSafe": "未上台",
+      "transcript": "【讨论记录】\n{transcript}",
+      "transcriptEmpty": "(尚无讨论)",
+      "transcriptLine": "{seat}号「{name}」{deadMark}:{content}",
+      "deadMark": "(死亡)",
+      "discussion": {
+        "task": "【任务】轮到你发言。结合你的身份、私有信息与场上局势发表看法:可以声明身份、报信息、怀疑他人或为自己辩解。记住信息可能为假,身份声明可能是谎言。",
+        "format": "严格返回 JSON 字符串数组,每个元素一句简短发言(1-3 句),不要代码块:[\"第一句\", \"第二句\"]"
+      },
+      "defense": {
+        "task": "【任务】你被 {nominator} 提名处决,现在进行辩护。说服大家不要投你:可以声明身份、报信息、反指提名者。"
+      },
+      "nomination": {
+        "task": "【任务】提名阶段轮到你。可提名对象:{eligible}。你也可以放弃(target 填 null)。只在有明确怀疑或战术需要时提名;处决门槛 {threshold} 票。",
+        "format": "严格返回 JSON 对象,target 是座位号或 null,不要代码块:{example}",
+        "reasonExample": "一句话提名理由(会公开)"
+      },
+      "vote": {
+        "task": "【任务】{nominator} 提名了 {nominee},轮到你表决。已亮票:{revealed}。当前门槛 {threshold} 票。{ghostNote}你根据身份与信息决定是否举手。",
+        "ghostNote": "你已死亡,只剩一枚鬼票——举手将永久消耗它,请只在关键处决时使用。",
+        "revealedNone": "(你是第一个)",
+        "format": "严格返回 JSON 对象,不要代码块:{example}",
+        "reasonExample": "一句话理由(不公开)"
+      },
+      "nightAction": {
+        "poisoner": "【任务】选择今晚要毒的玩家(座位号)。被毒者能力失效、信息为假。优先毒信息角色或可能守护恶魔的角色。",
+        "monk": "【任务】选择今晚守护的玩家(不能是自己)。猜测恶魔今晚会刀谁。",
+        "imp": "【任务】选择今晚要杀的玩家。可以选自己(自杀转移恶魔身份给爪牙,用于金蝉脱壳)。优先杀信息角色或高威胁玩家。",
+        "fortuneTeller": "【任务】选择两名玩家占卜,得知其中是否有恶魔。注意场上有一个好人红鲱鱼会恒定显示为恶魔。",
+        "format": "严格返回 JSON 对象,不要代码块:{example}"
+      },
+      "storyteller": {
+        "system": "你是血染钟楼的说书人(Storyteller)。你全知全能,掌握魔典(grimoire):所有玩家的真实身份、醉酒/中毒状态、历史信息。你的职责是让游戏平衡且有趣:给失效玩家的假信息要合理、可信、与之前发出的信息自洽,并适度引导局势平衡(弱势方给有利信息)。你只输出 JSON,不解释规则。",
+        "grimoire": "【魔典】\n{players}\n红鲱鱼:{redHerring}\n恶魔伪装:{bluffs}\n当前:第 {night} 夜,被毒:{poisoned}\n【已发出的全部私有信息(你的谎言必须与之自洽)】\n{history}",
+        "grimoirePlayerLine": "{seat}号 {name}:真实身份={trueRole},自认为={seenRole},{alive},{malfunction}",
+        "alive": "存活",
+        "dead": "死亡",
+        "malfunctioning": "失效中",
+        "normal": "正常",
+        "setupTask": "【任务】开局裁量:\n1. drunkSeenRole:酒鬼自认为的镇民角色(必须从不在场镇民中选):{drunkOptions}(若本局无酒鬼填 null)\n2. redHerringSeat:占卜师的红鲱鱼(选一个善良玩家座位号)\n3. bluffs:给恶魔的 3 个伪装角色(从不在场好人角色中选):{bluffOptions}\n考虑平衡:红鲱鱼选一个可能被怀疑的好人更有趣。",
+        "setupFormat": "严格返回 JSON,不要代码块:{example}",
+        "falseInfoTask": "【任务】{seat}号 {name}(自认为{seenRole})处于失效状态(醉酒或中毒),现在向你要{infoKind}信息。请编造一条合理、可信、与历史信息自洽的假信息。假信息要有误导性但不能太离谱(比如厨师数字不能超过理论最大值)。",
+        "falseInfoFormat": "严格返回 JSON,不要代码块:{example}",
+        "starpassTask": "【任务】小恶魔自杀了。选择一名存活爪牙成为新的小恶魔。候选:{candidates}。",
+        "starpassFormat": "严格返回 JSON,不要代码块:{example}"
+      },
+      "speechStyle": "发言使用第一人称口语,称呼其他玩家用「N号」。不要复述规则,不要输出内心独白,不要报出你 prompt 里的原始格式。"
     }
   },
   "badgePhase": {
@@ -2327,5 +2453,257 @@
     "recharge": "充值游戏额度",
     "startGame": "继续开始游戏",
     "startGameNoCredits": "充值游戏额度"
+  },
+  "avalon": {
+    "title": "阿瓦隆",
+    "subtitle": "AI 阿瓦隆 — 一个人玩的抵抗组织：阿瓦隆",
+    "lobby": {
+      "playerCount": "玩家人数",
+      "preferredRole": "偏好角色",
+      "noPreference": "随机",
+      "start": "开始游戏",
+      "starting": "正在生成角色…",
+      "resume": "继续上局",
+      "newGame": "新开一局"
+    },
+    "roles": {
+      "Merlin": "梅林",
+      "Percival": "派西维尔",
+      "LoyalServant": "亚瑟的忠臣",
+      "Assassin": "刺客",
+      "Morgana": "莫甘娜",
+      "Minion": "莫德雷德的爪牙"
+    },
+    "roleDesc": {
+      "Merlin": "你知道所有邪恶方玩家，但一旦暴露被刺客刺中，好人会满盘皆输。",
+      "Percival": "你看到梅林与莫甘娜两人，但不知道谁是真正的梅林。保护真梅林。",
+      "LoyalServant": "你没有任何额外信息，通过投票记录和发言找出可信的队友。",
+      "Assassin": "破坏任务。若好人完成三个任务，你还有最后一次机会：刺杀梅林。",
+      "Morgana": "你在派西维尔眼中与梅林无法区分，冒充梅林扰乱好人视线。",
+      "Minion": "你知道所有邪恶方队友，配合他们破坏任务。"
+    },
+    "alignment": {
+      "good": "正义方",
+      "evil": "邪恶方"
+    },
+    "phase": {
+      "ROLE_REVEAL": "查看身份",
+      "TEAM_PROPOSAL": "组建队伍",
+      "TEAM_DISCUSSION": "全桌讨论",
+      "TEAM_VOTE": "组队表决",
+      "QUEST": "执行任务",
+      "QUEST_REVEAL": "任务结算",
+      "ASSASSIN_DISCUSSION": "刺客商议",
+      "ASSASSINATION": "刺杀梅林",
+      "GAME_END": "游戏结束"
+    },
+    "board": {
+      "quest": "任务 {n}",
+      "questSize": "{n} 人",
+      "rejectTracker": "连续否决",
+      "leader": "领袖",
+      "team": "队员",
+      "twoFailsNote": "此任务需要 2 张失败票"
+    },
+    "system": {
+      "gameStart": "游戏开始！{playerCount} 名玩家围坐圆桌，正义与邪恶的较量开始了。",
+      "leaderIs": "第 {round} 轮：{seat}号「{name}」成为领袖，请选择 {size} 名玩家执行任务 {quest}。",
+      "proposedTeam": "{seat}号「{name}」提议队伍：{team}。",
+      "discussionStart": "请各位就该队伍发表意见。",
+      "voteStart": "全体玩家对该队伍进行表决。",
+      "voteResult": "表决结果：{approvals} 票赞成，{rejections} 票反对。{detail}",
+      "voteDetail": "{name}：{vote}",
+      "voteApprove": "赞成",
+      "voteReject": "反对",
+      "approved": "队伍通过！{team} 出发执行任务 {quest}。",
+      "rejected": "队伍被否决（连续第 {count} 次）。领袖顺移。",
+      "questResult": "任务 {quest} 结算：{successCount} 张成功，{failCount} 张失败 —— 任务{outcome}！",
+      "questSuccess": "成功",
+      "questFail": "失败",
+      "fiveRejects": "连续五次否决队伍，邪恶方直接获胜！",
+      "threeFails": "三个任务失败，邪恶方获胜！",
+      "threeQuests": "三个任务成功！但邪恶方还有最后的机会——刺客可以刺杀梅林。",
+      "assassinDiscussion": "邪恶方现身商议：谁是梅林？",
+      "assassinReveal": "刺客是 {seat}号「{name}」。",
+      "assassinChose": "刺客将匕首指向了 {seat}号「{name}」……",
+      "hitMerlin": "{seat}号正是梅林！邪恶方逆转获胜！",
+      "missedMerlin": "{seat}号不是梅林。刺杀失败，正义方获胜！",
+      "goodWins": "正义方获胜！",
+      "evilWins": "邪恶方获胜！",
+      "roleRevealAll": "身份公开：{list}",
+      "humanOnQuest": "你在任务队伍中，请秘密选择出票。",
+      "questPlayedCount": "已出票 {count}/{total}"
+    },
+    "actions": {
+      "approve": "赞成",
+      "reject": "反对",
+      "playSuccess": "任务成功",
+      "playFail": "破坏任务",
+      "goodMustSucceed": "正义方只能让任务成功",
+      "confirmTeam": "确认队伍",
+      "pickTeamHint": "选择 {size} 名玩家（已选 {picked}）",
+      "assassinate": "刺杀",
+      "assassinateHint": "选择你认为是梅林的玩家",
+      "finishSpeaking": "结束发言",
+      "sendMessage": "发送",
+      "continue": "继续",
+      "playAgain": "再来一局",
+      "backToLobby": "返回大厅"
+    },
+    "roleReveal": {
+      "youAre": "你的身份",
+      "evilSeats": "邪恶方玩家：{seats}",
+      "merlinCandidates": "梅林与莫甘娜（无法分辨）：{seats}",
+      "evilTeammates": "你的邪恶同伴：{seats}",
+      "knowNothing": "你没有额外信息，请通过发言与投票寻找真相。",
+      "gotIt": "我记住了"
+    },
+    "gameEnd": {
+      "winner": "{alignment}获胜",
+      "reason": {
+        "threeQuests": "三个任务成功，刺杀失败",
+        "assassination": "刺客成功刺杀梅林",
+        "fiveRejects": "五次连续否决队伍",
+        "threeFails": "三个任务失败"
+      }
+    }
+  },
+  "clocktower": {
+    "title": "血染钟楼",
+    "subtitle": "AI 血染钟楼 — 一个人玩的 Trouble Brewing",
+    "lobby": {
+      "playerCount": "玩家人数",
+      "preferredRole": "偏好角色",
+      "noPreference": "随机",
+      "start": "开始游戏",
+      "starting": "正在生成角色…"
+    },
+    "roles": {
+      "Washerwoman": "洗衣妇",
+      "Chef": "厨师",
+      "Empath": "共情者",
+      "FortuneTeller": "占卜师",
+      "Monk": "僧侣",
+      "Undertaker": "掘墓人",
+      "Soldier": "士兵",
+      "Drunk": "酒鬼",
+      "Recluse": "隐士",
+      "Poisoner": "投毒者",
+      "ScarletWoman": "红衣女郎",
+      "Imp": "小恶魔"
+    },
+    "roleDesc": {
+      "Washerwoman": "首夜得知两名玩家中有一人是某个特定镇民。",
+      "Chef": "首夜得知相邻而坐的邪恶玩家有多少对。",
+      "Empath": "每晚得知左右两位存活邻座中有几个邪恶玩家。",
+      "FortuneTeller": "每晚选两名玩家,得知其中是否有恶魔。但有一名好人会被你误读为恶魔(红鲱鱼)。",
+      "Monk": "每晚(首夜除外)守护一名其他玩家,当晚免受恶魔杀害。",
+      "Undertaker": "每晚(首夜除外)得知今日被处决者的角色。",
+      "Soldier": "恶魔无法杀死你。",
+      "Drunk": "你以为自己是某个镇民,但你不是——你的能力无效,你得到的信息可能是假的。你不知道自己是酒鬼。",
+      "Recluse": "你可能被各种能力误读为邪恶阵营,甚至恶魔。",
+      "Poisoner": "每晚毒一名玩家,其能力当晚至次日白天失效,信息可能为假。",
+      "ScarletWoman": "如果小恶魔死亡时存活人数不少于五人,你成为新的小恶魔。",
+      "Imp": "每晚(首夜除外)杀死一名玩家。可以自杀,此时一名爪牙成为新的小恶魔。"
+    },
+    "alignment": {
+      "good": "善良阵营",
+      "evil": "邪恶阵营"
+    },
+    "phase": {
+      "ROLE_REVEAL": "查看身份",
+      "NIGHT": "夜晚",
+      "DAWN": "黎明",
+      "DAY_DISCUSSION": "白天讨论",
+      "NOMINATION": "提名",
+      "DEFENSE": "辩护",
+      "VOTE": "投票",
+      "EXECUTION": "处决",
+      "GAME_END": "游戏结束"
+    },
+    "board": {
+      "night": "第 {n} 夜",
+      "day": "第 {n} 天",
+      "alive": "存活 {count}",
+      "onBlock": "处决台:{name}({tally} 票)",
+      "onBlockEmpty": "处决台:空",
+      "threshold": "处决门槛 {n} 票",
+      "ghostVoteUsed": "鬼票已用",
+      "dead": "已死亡"
+    },
+    "system": {
+      "gameStart": "暮色笼罩小镇。{playerCount} 名居民围坐钟楼之下,其中潜伏着恶魔与它的爪牙。",
+      "nightFalls": "第 {n} 夜降临,全镇入睡……",
+      "dawnDeaths": "天亮了。昨夜死亡:{names}。",
+      "dawnPeaceful": "天亮了。昨夜是平安夜,无人死亡。",
+      "discussionStart": "第 {n} 天,全镇开始讨论(死者也可以发言)。",
+      "nominationStart": "提名阶段开始。存活玩家可以提名(每人限提一次,每人限被提一次)。处决需要至少 {threshold} 票。",
+      "nominated": "{nominator} 提名了 {nominee}!",
+      "noNomination": "{name} 放弃提名。",
+      "defenseStart": "{name} 进行辩护。",
+      "voteStart": "对 {name} 的处决进行投票,按座位依次表决。",
+      "voteCast": "{name}:{vote}",
+      "voteYes": "举手",
+      "voteNo": "不举手",
+      "ghostVoteSpent": "(消耗鬼票)",
+      "voteResult": "{name} 得到 {tally} 票(门槛 {threshold})。",
+      "onBlock": "{name} 被送上处决台!",
+      "blockCleared": "与台上票数持平,处决台清空!",
+      "notEnoughVotes": "票数不足,{name} 安全。",
+      "executed": "{name} 被处决。",
+      "executedRole": "{name} 被处决,身份是【{role}】。",
+      "noExecution": "今日无人被处决。",
+      "nominationEnd": "提名阶段结束。",
+      "scarletPromoted": "(私密)小恶魔已死,你继承了恶魔之力,成为新的小恶魔!",
+      "goodWins": "恶魔已死,善良阵营获胜!",
+      "evilWins": "邪恶阵营获胜!",
+      "roleRevealAll": "身份公开:{list}",
+      "storytellerTitle": "说书人裁量记录"
+    },
+    "night": {
+      "yourTurn": "轮到你行动",
+      "infoTitle": "夜间信息",
+      "minionInfo": "你的恶魔是 {demon}。{teammates}",
+      "minionTeammates": "其他爪牙:{names}",
+      "minionNone": "本局没有其他爪牙。",
+      "demonInfo": "你的爪牙是 {minions}。你的三个伪装身份(均不在场):{bluffs}。",
+      "poisonerPick": "选择今晚要毒的玩家",
+      "monkPick": "选择今晚要守护的玩家(不能是自己)",
+      "impPick": "选择今晚要杀的玩家(选自己=转移恶魔身份给爪牙)",
+      "fortunePick": "选择两名玩家进行占卜(已选 {picked}/2)",
+      "washerwomanInfo": "{seatA} 和 {seatB} 之中,有一人是【{role}】。",
+      "chefInfo": "相邻而坐的邪恶玩家有 {count} 对。",
+      "empathInfo": "你的存活邻座中有 {count} 个邪恶玩家。",
+      "fortuneInfo": "{seatA} 和 {seatB} 之中{result}恶魔。",
+      "fortuneYes": "有",
+      "fortuneNo": "没有",
+      "undertakerInfo": "今日被处决的 {name} 的身份是【{role}】。",
+      "gotIt": "知道了",
+      "confirm": "确认"
+    },
+    "actions": {
+      "nominate": "提名",
+      "nominateHint": "点击一名可被提名的玩家,或放弃",
+      "skipNominate": "放弃提名",
+      "voteYes": "举手处决",
+      "voteNo": "不举手",
+      "ghostVoteWarning": "你已死亡,举手将消耗你唯一的鬼票",
+      "finishSpeaking": "结束发言",
+      "sendMessage": "发送",
+      "continue": "继续",
+      "playAgain": "再来一局",
+      "backToLobby": "返回大厅"
+    },
+    "roleReveal": {
+      "youAre": "你的身份",
+      "gotIt": "开始游戏"
+    },
+    "gameEnd": {
+      "winner": "{alignment}获胜",
+      "reason": {
+        "demonKilled": "恶魔被处决",
+        "evilOutnumber": "小镇存活人数不足,恶魔掌控了一切"
+      }
+    }
   }
 }

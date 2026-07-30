@@ -1075,6 +1075,18 @@ export function WelcomeScreen({
 
         <div className="wc-welcome-actions absolute top-5 right-5 z-20 flex items-center gap-2">
           <div className="hidden sm:flex items-center gap-2">
+            <a
+              href="/avalon"
+              className="flex items-center gap-1.5 rounded-md border-2 border-[var(--border-color)] bg-[var(--bg-card)] px-2 py-1 text-[11px] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-all"
+            >
+              {t("avalon.title")}
+            </a>
+            <a
+              href="/clocktower"
+              className="flex items-center gap-1.5 rounded-md border-2 border-[var(--border-color)] bg-[var(--bg-card)] px-2 py-1 text-[11px] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-all"
+            >
+              {t("clocktower.title")}
+            </a>
             <LocaleSwitcher className="shrink-0" />
             <a
               href="https://github.com/oil-oil/wolfcha"

@@ -1341,24 +1341,24 @@ function firstSeat(validSeats: number[]): number | undefined {
   return [...validSeats].sort((a, b) => a - b)[0];
 }
 
-type ParseAttempt<T> = { ok: true; value: T } | { ok: false };
+export type ParseAttempt<T> = { ok: true; value: T } | { ok: false };
 
-type ParsedCompletion<T> = {
+export type ParsedCompletion<T> = {
   result: { content: string; raw: ChatCompletionResponse };
   cleaned: string;
   parsed: T | null;
   attempts: number;
 };
 
-function parseOk<T>(value: T): ParseAttempt<T> {
+export function parseOk<T>(value: T): ParseAttempt<T> {
   return { ok: true, value };
 }
 
-function parseFail(): ParseAttempt<never> {
+export function parseFail(): ParseAttempt<never> {
   return { ok: false };
 }
 
-async function generateCompletionWithParseRetry<T>(
+export async function generateCompletionWithParseRetry<T>(
   options: GenerateOptions,
   parse: (cleaned: string) => ParseAttempt<T>,
   retryInstruction: string
@@ -1391,7 +1391,7 @@ async function generateCompletionWithParseRetry<T>(
   return last;
 }
 
-function jsonRetryInstruction(formatHint: string): string {
+export function jsonRetryInstruction(formatHint: string): string {
   return `上一轮输出无法按预期 JSON 结构解析。The previous output did not match the expected JSON schema. 请严格只返回 JSON / Return JSON only, no markdown, no explanation, no extra text. 预期结构 / Expected shape: ${formatHint}`;
 }
 
